@@ -1,0 +1,1 @@
+beginner,board,game,strategy,mate,one,knight,coach,trainer,offline,two,player,engine,ai,family,brain
