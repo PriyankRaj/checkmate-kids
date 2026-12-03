@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:chessground/chessground.dart';
 import 'package:dartchess/dartchess.dart';
 import 'package:flutter/material.dart';
@@ -5,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/feedback/game_feedback.dart';
+import '../../core/review_prompter.dart';
 import '../../core/theme/board_theme.dart';
 import '../../core/widgets/app_scaffold.dart';
 import '../../core/widgets/celebration_overlay.dart';
@@ -79,6 +82,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       feedback.success();
     } else if (won) {
       feedback.win();
+      unawaited(ReviewPrompter.recordWin());
     } else {
       feedback.lose();
     }

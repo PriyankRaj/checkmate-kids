@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/review_prompter.dart';
 import '../../core/storage/prefs_store.dart';
 import '../model/progress.dart';
 
@@ -25,11 +28,13 @@ class ProgressController extends Notifier<Progress> {
       puzzleRating: (state.puzzleRating + puzzleRatingDelta).clamp(400, 3000),
     );
     _persist();
+    unawaited(ReviewPrompter.recordWin());
   }
 
   void markLessonCompleted(String lessonId) {
     state = state.copyWith(completedLessonIds: {...state.completedLessonIds, lessonId});
     _persist();
+    unawaited(ReviewPrompter.recordWin());
   }
 
   /// Records [score] for [challengeId] if it improves on the previous best.
